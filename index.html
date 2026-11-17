@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les Belle Fleurs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a boutique florist's storefront, hushed and elegant
+   IDEA a printed lookbook from a small atelier: generous margins, fine rules, photographs doing the talking
+   PICTURE the client's own wreath-on-a-black-door photograph, cropped into hero, product and gallery frames
+   COLOUR deep evergreen and warm ivory from the mockup, copper from the velvet ribbon as the one accent
+   TYPE Cormorant Garamond display, Jost text and buttons, Pinyon Script for one signature line
+   LAYOUT laptop: hero text panel left, photograph right to the edge; phone: photo, then text, then buttons */
+:root{color-scheme:light;--green:#1d2820;--green2:#27352a;--ivory:#f5f0e6;--paper:#fbf8f2;--ink:#1b1e1a;--muted:#5f6159;--copper:#a9582a;--line:rgba(27,30,26,.14);--lineL:rgba(245,240,230,.2)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--paper);color:var(--ink);font:300 16.5px/1.65 Jost,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h2{font-size:clamp(34px,4.2vw,52px)}
+h3{font-size:26px}
+p{margin:0 0 1em}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(56px,7vw,110px) max(5vw,16px)}
+.dark{background:var(--green);color:var(--ivory)}
+.ivory{background:var(--ivory)}
+.muted{color:var(--muted)}
+.dark .muted{color:rgba(245,240,230,.72)}
+.script{font-family:"Pinyon Script",cursive;font-weight:400;letter-spacing:0;line-height:1.1}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 28px;border:1px solid var(--green);background:var(--green);color:var(--ivory);font:400 13px/1 Jost,sans-serif;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background .25s,color .25s}
+.btn:hover{background:var(--green2)}
+.btn.ghost{background:transparent;color:var(--green)}
+.btn.ghost:hover{background:var(--green);color:var(--ivory)}
+.dark .btn{background:var(--ivory);color:var(--green);border-color:var(--ivory)}
+.dark .btn.ghost{background:transparent;color:var(--ivory)}
+.dark .btn.ghost:hover{background:var(--ivory);color:var(--green)}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--copper);outline-offset:3px}
+.link{font-size:13px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:3px;cursor:pointer;background:none;border-top:0;border-left:0;border-right:0;color:inherit;font-family:Jost,sans-serif}
+.label{font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:400;color:var(--copper)}
+.dark .label{color:#d9a27a}
+/* announcement + header */
+.announce{background:var(--green);color:var(--ivory);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;text-align:center;padding:10px 16px}
+header{position:sticky;top:0;z-index:20;background:rgba(251,248,242,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;padding:14px max(5vw,16px);max-width:1340px;margin:0 auto}
+.nav nav{display:flex;gap:clamp(16px,2.4vw,34px);flex-wrap:wrap}
+.nav nav a{text-decoration:none;font-size:15px;padding:6px 0;border-bottom:1px solid transparent}
+.nav nav a.on{border-color:var(--ink)}
+.nav nav.r{justify-content:flex-end}
+.logo{text-decoration:none;text-align:center;display:grid;justify-items:center}
+.logo b{font:500 clamp(26px,3vw,36px)/1 "Cormorant Garamond",serif}
+.logo small{font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;margin-top:5px;color:var(--muted)}
+.icons{display:flex;justify-content:flex-end;gap:6px;align-items:center}
+.iconbtn{width:44px;height:44px;display:grid;place-items:center;background:none;border:0;cursor:pointer;color:var(--ink);position:relative}
+.iconbtn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.4}
+.count{position:absolute;top:6px;right:4px;background:var(--green);color:var(--ivory);font-size:10.5px;min-width:17px;height:17px;border-radius:9px;display:grid;place-items:center;padding:0 4px}
+.menuBtn{display:none}
+.mobileNav{display:none}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);min-height:min(88svh,820px);background:var(--green);color:var(--ivory)}
+.hero .txt{padding:clamp(48px,6vw,96px) clamp(24px,5vw,80px);display:flex;flex-direction:column;justify-content:center}
+.hero h1{font-size:clamp(52px,6.4vw,94px);font-weight:400;letter-spacing:.01em;margin:22px 0 10px}
+.hero .script{font-size:clamp(30px,3.2vw,44px);color:#e3c3a3;margin-bottom:22px}
+.hero p{max-width:30em;color:rgba(245,240,230,.82);font-size:17px}
+.hero .ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:18px}
+.hero .ph{position:relative;overflow:hidden}
+.hero .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;animation:settle 1.6s ease-out both}
+@keyframes settle{from{transform:scale(1.06);opacity:.6}to{transform:none;opacity:1}}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--line);background:var(--paper)}
+.facts div{padding:22px max(3vw,16px);text-align:center;font-size:15px;border-right:1px solid var(--line)}
+.facts div:last-child{border:0}
+.facts b{display:block;font:500 21px/1.2 "Cormorant Garamond",serif;margin-bottom:2px}
+/* section heads */
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(28px,4vw,48px)}
+.head p{max-width:34em;margin:12px 0 0}
+/* cards */
+.avail{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.6vw,36px)}
+.card{text-decoration:none;display:block;cursor:pointer}
+.frame{aspect-ratio:4/5;overflow:hidden;background:#222;position:relative}
+.frame img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+.card:hover .frame img{transform:scale(1.04)}
+.tag{position:absolute;top:14px;left:14px;background:var(--paper);color:var(--ink);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;padding:7px 11px}
+.tag.sold{background:var(--green);color:var(--ivory)}
+.card h3{margin-top:18px;font-size:25px}
+.meta{display:flex;justify-content:space-between;gap:12px;margin-top:6px;font-size:15px;color:var(--muted)}
+.meta .price{color:var(--ink);font-weight:400;white-space:nowrap}
+.notify{border:1px solid var(--line);padding:clamp(24px,3vw,40px);display:flex;flex-direction:column;justify-content:center;background:var(--ivory)}
+.notify h3{font-size:30px;margin-bottom:12px}
+/* forms */
+.field{display:grid;gap:7px;margin-bottom:18px}
+.field label,.lbl{font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:400}
+input,select,textarea{font:300 16px/1.4 Jost,sans-serif;color:var(--ink);background:#fffdf9;border:1px solid rgba(27,30,26,.28);padding:13px 14px;width:100%;border-radius:0}
+textarea{min-height:110px;resize:vertical}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}
+.inline{display:flex;gap:10px;flex-wrap:wrap}
+.inline input{flex:1 1 200px}
+.check{display:flex;gap:10px;align-items:center;font-size:15px;margin:12px 0}
+.check input{width:20px;height:20px;accent-color:var(--green)}
+.ok{display:none;padding:14px 16px;background:#e7efe6;border-left:2px solid var(--green);font-size:15px;margin-top:12px}
+.ok.show{display:block}
+/* custom band */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
+.split .frame{aspect-ratio:4/5}
+.steps{display:grid;gap:0;margin:28px 0 34px;border-top:1px solid var(--lineL)}
+.steps div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;padding:20px 0;border-bottom:1px solid var(--lineL)}
+.steps b{font:500 23px/1.2 "Cormorant Garamond",serif}
+.ivory .steps,.paper .steps{border-color:var(--line)}
+.ivory .steps div,.paper .steps div{border-color:var(--line)}
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2vw,26px)}
+.gal .frame{aspect-ratio:3/4}
+.gal h3{font-size:22px;margin-top:14px}
+.gal .meta{font-size:14px}
+.gal .link{margin-top:10px;display:inline-block;font-size:12px}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:44px;padding:0 18px;border:1px solid var(--line);background:transparent;font:400 14px Jost,sans-serif;cursor:pointer;color:var(--ink)}
+.chip.on{background:var(--green);color:var(--ivory);border-color:var(--green)}
+.empty{grid-column:1/-1;border:1px solid var(--line);padding:48px 24px;text-align:center}
+/* product */
+.pd{display:grid;grid-template-columns:minmax(0,58fr) minmax(0,42fr);gap:clamp(28px,5vw,72px);align-items:start}
+.pd .main{aspect-ratio:4/5;overflow:hidden}
+.pd .main img{width:100%;height:100%;object-fit:cover}
+.thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.thumbs button{padding:0;border:1px solid transparent;cursor:pointer;aspect-ratio:1;overflow:hidden;background:none}
+.thumbs button.on{border-color:var(--ink)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.pd .info{position:sticky;top:110px}
+.pd h1{font-size:clamp(38px,4.4vw,56px);margin:14px 0 10px}
+.pd .pr{font:400 26px "Cormorant Garamond",serif;margin-bottom:20px}
+.spec{border-top:1px solid var(--line);margin:24px 0}
+.spec div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.spec span:first-child{color:var(--muted)}
+.opts{display:grid;gap:10px;margin:10px 0 24px}
+.opt{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--line);padding:14px 16px;cursor:pointer;font-size:15px}
+.opt input{width:18px;height:18px;margin-top:3px;accent-color:var(--green);flex:none}
+.opt b{font-weight:400;display:block}
+.opt small{color:var(--muted);font-size:13.5px}
+.opt:has(input:checked){border-color:var(--green);background:#f1ede2}
+.opt .p{margin-left:auto;white-space:nowrap}
+/* picker + drawer */
+.scrim{position:fixed;inset:0;background:rgba(15,20,16,.55);z-index:40;display:none}
+.scrim.show{display:block}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--paper);z-index:50;transform:translateX(100%);transition:transform .35s ease;display:flex;flex-direction:column}
+.drawer.show{transform:none}
+.dhead{display:flex;justify-content:space-between;align-items:center;padding:18px 24px;border-bottom:1px solid var(--line)}
+.dbody{flex:1;overflow:auto;padding:24px}
+.dfoot{padding:20px 24px;border-top:1px solid var(--line)}
+.line{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:14px;align-items:start;padding-bottom:18px;margin-bottom:18px;border-bottom:1px solid var(--line)}
+.line img{aspect-ratio:4/5;object-fit:cover}
+.hold{font-size:13.5px;color:var(--copper);margin-top:4px}
+.tot{display:flex;justify-content:space-between;margin-bottom:14px;font-size:17px}
+.modal{position:fixed;inset:max(3vh,12px) max(4vw,12px);background:var(--paper);z-index:50;display:none;flex-direction:column;max-width:1100px;margin:0 auto}
+.modal.show{display:flex}
+.pick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.pick label{cursor:pointer;position:relative;display:block}
+.pick input{position:absolute;opacity:0}
+.pick .frame{aspect-ratio:1;border:2px solid transparent}
+.pick input:checked+.frame{border-color:var(--copper)}
+.pick input:focus-visible+.frame{outline:2px solid var(--copper);outline-offset:2px}
+.pick .tick{position:absolute;top:10px;right:10px;width:28px;height:28px;border-radius:50%;background:var(--paper);border:1px solid var(--line);display:grid;place-items:center;font-size:15px;color:transparent}
+.pick input:checked+.frame .tick{background:var(--copper);color:#fff;border-color:var(--copper)}
+.pick span.t{display:block;font-size:14px;margin-top:6px}
+.chosen{display:grid;gap:12px;margin-top:14px}
+.chosen .c{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center}
+.chosen img{aspect-ratio:1;object-fit:cover}
+.chosen input{padding:10px 12px;font-size:16px}
+.x{background:none;border:0;cursor:pointer;font-size:22px;width:44px;height:44px;color:var(--muted)}
+.ups{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.ups img{width:72px;height:72px;object-fit:cover}
+.choice{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.choice > div{border:1px solid var(--line);padding:20px;background:#fffdf9}
+.choice h3{font-size:22px;margin-bottom:6px}
+.formcard{background:var(--paper);border:1px solid var(--line);padding:clamp(22px,4vw,48px)}
+/* story / faq */
+.quote{font:italic 400 clamp(26px,3vw,38px)/1.3 "Cormorant Garamond",serif;max-width:24em}
+details{border-bottom:1px solid var(--line);padding:4px 0}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;padding:18px 0;font:500 22px/1.25 "Cormorant Garamond",serif}
+summary::after{content:"+";font:300 24px Jost,sans-serif;color:var(--copper)}
+details[open] summary::after{content:"–"}
+summary::-webkit-details-marker{display:none}
+details p{color:var(--muted);max-width:44em}
+.contact{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,90px)}
+.dl div{padding:16px 0;border-bottom:1px solid var(--line)}
+.dl span{display:block;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+/* footer */
+footer{background:var(--green);color:var(--ivory);padding:clamp(48px,6vw,80px) max(5vw,16px) 28px}
+.fgrid{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:36px;max-width:1240px;margin:0 auto}
+footer h4{font:400 13px Jost,sans-serif;letter-spacing:.16em;text-transform:uppercase;margin:0 0 14px;color:#d9a27a}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:15px}
+footer a{text-decoration:none;color:rgba(245,240,230,.82)}
+footer a:hover{color:#fff}
+.fine{max-width:1240px;margin:44px auto 0;padding-top:20px;border-top:1px solid var(--lineL);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13.5px;color:rgba(245,240,230,.6)}
+/* blend: Seed-style rounding, pills and product cards */
+:root{--r:22px;--sage:#dfe7cf;--sage2:#c9d6b3;--card:#2d3f31}
+h2{font-family:Jost,sans-serif;font-weight:300;letter-spacing:-.02em;font-size:clamp(32px,3.8vw,48px);line-height:1.1}
+h3{font-family:Jost,sans-serif;font-weight:400;font-size:21px;letter-spacing:-.01em;line-height:1.25}
+.btn{border-radius:999px;text-transform:none;letter-spacing:.01em;font-size:15px;min-height:48px;padding:0 26px}
+.btn.sm{min-height:40px;font-size:14px;padding:0 20px}
+.link{text-transform:none;letter-spacing:0;font-size:15px}
+.link::after{content:" →"}
+.label{display:inline-block;border:1px solid currentColor;border-radius:999px;padding:5px 13px;font-size:12.5px;letter-spacing:.04em;text-transform:none;color:var(--green)}
+.dark .label{color:var(--ivory)}
+.hero .label{color:#e3c3a3}
+.announce{background:var(--sage);color:var(--green);letter-spacing:.02em;text-transform:none;font-size:13.5px}
+header{background:rgba(251,248,242,.92)}
+.hcta{margin-left:6px}
+.hero{margin:14px max(1.4vw,10px) 0;border-radius:28px;overflow:hidden}
+.facts{border:0;gap:12px;padding:12px max(1.4vw,10px) 0;background:transparent}
+.facts div{background:var(--ivory);border:0;border-radius:var(--r)}
+.frame,.pd .main,.thumbs button,.ups img,.chosen img,.line img{border-radius:var(--r)}
+.thumbs button,.chosen img,.line img,.ups img{border-radius:14px}
+.tag{border-radius:999px;background:var(--sage);color:var(--green);letter-spacing:.02em;text-transform:none;font-size:12.5px;padding:6px 12px}
+.tag.sold{background:var(--green);color:var(--ivory)}
+.pcard{display:flex;flex-direction:column;align-items:center;text-align:center;background:var(--ivory);border-radius:26px;padding:14px 14px 22px;text-decoration:none;position:relative;transition:transform .35s ease}
+.pcard:hover{transform:translateY(-3px)}
+.dark .pcard{background:var(--card);color:var(--ivory)}
+.pcard .frame{width:100%;aspect-ratio:1/1;border-radius:18px}
+.pcard .tag{z-index:1}
+.pcard h3{margin:18px 0 4px;font-size:22px}
+.pcard .sub{font-size:14.5px;opacity:.75;margin-bottom:16px}
+.pcard .sub b{font-weight:400;opacity:1}
+.dark .pcard .btn{background:var(--green);color:var(--ivory);border-color:var(--green)}
+.dark .pcard:hover .btn{background:var(--ivory);color:var(--green)}
+.notify{border-radius:26px;border:0}
+.dark .notify{background:var(--sage);color:var(--green)}
+.dark .notify .muted{color:#4b5a4c}
+.dark .notify .label{color:var(--green)}
+.dark .notify .btn{background:var(--green);color:var(--ivory);border-color:var(--green)}
+input,select,textarea{border-radius:12px}
+.chip{border-radius:999px}
+.chip.on{background:var(--green)}
+.formcard,.choice>div,.empty,.opt{border-radius:var(--r)}
+.formcard{border-radius:28px}
+.opt{border-radius:16px}
+.drawer{border-radius:26px 0 0 26px}
+.modal{border-radius:28px;overflow:hidden}
+.pick .frame{border-radius:16px}
+.band.dark.round,.band.ivory.round{margin:14px max(1.4vw,10px);border-radius:28px}
+.acc{border-top:1px solid var(--line);margin-top:26px}
+.acc details{padding:0}
+.acc summary{font:400 16px/1.3 Jost,sans-serif;padding:16px 0}
+.acc details p,.acc ul{font-size:15px}
+.acc ul{margin:0 0 16px;padding-left:20px;color:var(--muted)}
+.bundle{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;align-items:center;background:var(--ivory);border-radius:18px;padding:14px;margin-top:22px;text-decoration:none}
+.bundle img{width:72px;height:72px;object-fit:cover;border-radius:12px}
+.pd h1{font-family:Jost,sans-serif;font-weight:300;letter-spacing:-.02em;font-size:clamp(34px,3.6vw,46px)}
+.pd .pr{font:400 26px Jost,sans-serif}
+.note{font-size:13.5px;color:var(--muted);text-align:center;margin-top:10px}
+summary{font-family:Jost,sans-serif;font-weight:400;font-size:19px}
+footer{margin:14px max(1.4vw,10px);border-radius:28px}
+.steps b{font:400 19px/1.3 Jost,sans-serif}
+.facts b{font:400 18px/1.3 Jost,sans-serif}
+.dark .chip{color:var(--ivory);border-color:var(--lineL)}
+.dark .chip.on{background:var(--ivory);color:var(--green);border-color:var(--ivory)}
+.dark .empty{border-color:var(--lineL)}
+[data-view]{display:none}
+[data-view].on{display:block}
+@media (max-width:900px){
+ .nav{grid-template-columns:auto 1fr auto}
+ .nav nav{display:none}
+ .menuBtn{display:grid}
+ .logo{justify-items:start;text-align:left}
+ .mobileNav.show{display:grid;border-top:1px solid var(--line);padding:6px max(5vw,16px) 14px}
+ .mobileNav a{text-decoration:none;padding:12px 0;font-size:17px;border-bottom:1px solid var(--line)}
+ .hero{grid-template-columns:1fr;min-height:0}
+ .hero .ph{order:-1;aspect-ratio:4/3.4}
+ .avail{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .avail .notify{grid-column:1/-1}
+ .gal,.pick{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .pd,.split,.contact{grid-template-columns:1fr}
+ .pd .info{position:static}
+ .fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .fgrid>div:first-child{grid-column:1/-1}
+}
+@media (max-width:600px){
+ .announce{font-size:11px;letter-spacing:.1em}
+ .logo small{display:none}
+ .hcta{display:none}
+ .facts{grid-template-columns:1fr}
+ .facts div{padding:16px}
+ .avail{grid-template-columns:1fr}
+ .gal,.pick{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .row2,.choice{grid-template-columns:1fr}
+ .steps div{grid-template-columns:1fr;gap:4px}
+ .hero .ctas .btn{flex:1 1 100%}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="announce">Handcrafted in Potomac, Maryland · Now booking custom holiday pieces through December 5</div>
+<header>
+ <div class="nav">
+  <nav aria-label="Primary"><a href="#home">Home</a><a href="#shop">Shop</a><a href="#custom">Custom Orders</a></nav>
+  <button class="iconbtn menuBtn" id="menuBtn" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+  <a class="logo" href="#home">
+   <svg width="34" height="16" viewBox="0 0 34 16" fill="none" stroke="#1d2820" stroke-width="1"><path d="M17 2c2 3 2 6 0 9-2-3-2-6 0-9zM17 9c3-2 7-2 10 1-3 2-7 2-10-1zM17 9c-3-2-7-2-10 1 3 2 7 2 10-1zM2 13h30"/></svg>
+   <b>Les Belle Fleurs</b><small>Floral décor · Seasonal wreaths</small></a>
+  <div class="icons">
+   <nav class="r" aria-label="Secondary"><a href="#story">Our Story</a><a href="#contact">Contact</a></nav>
+   <button class="iconbtn" id="cartBtn" aria-label="Open cart"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="count" id="count">0</span></button>
+   <a class="btn sm hcta" href="#custom">Custom order</a>
+  </div>
+ </div>
+ <div class="mobileNav" id="mnav"><a href="#home">Home</a><a href="#shop">Shop</a><a href="#custom">Custom Orders</a><a href="#story">Our Story</a><a href="#contact">Contact &amp; FAQ</a></div>
+</header>
+
+<main>
+<!-- HOME -->
+<section data-view="home">
+ <div class="hero">
+  <div class="txt">
+   <span class="label">Custom floral décor &amp; seasonal wreaths</span>
+   <h1>Les Belle Fleurs</h1>
+   <div class="script">Beautifully crafted, thoughtfully arranged.</div>
+   <p>One-of-a-kind wreaths and floral pieces, made by hand in Potomac and designed to make every entrance unforgettable.</p>
+   <div class="ctas"><a class="btn" href="#shop">Shop available pieces</a><a class="btn ghost" href="#custom">Start a custom order</a></div>
+  </div>
+  <div class="ph"><img src="img/door.jpg" alt="Autumn swag with velvet pumpkin and plaid ribbon on a black front door"></div>
+ </div>
+ <div class="facts">
+  <div><b>One of a kind</b>Every piece is made once, never mass-produced</div>
+  <div><b>Made to order</b>Custom designs for your door, mantel or table</div>
+  <div><b>Ships nationwide</b>Or pick up locally in Potomac, MD</div>
+ </div>
+
+ <div class="band dark round"><div class="wrap">
+  <div class="head"><div><span class="label">Available now</span><h2 style="margin-top:14px">Ready for your door,<br>made only once.</h2></div><div style="max-width:24em"><p class="muted">A small number of finished pieces at a time. Once a piece is gone, it's gone.</p><a class="link" href="#shop">Shop all</a></div></div>
+  <div class="avail" id="homeAvail"></div>
+ </div></div>
+
+ <div class="band ivory round"><div class="wrap split">
+  <div class="frame"><img src="img/bow.jpg" alt="Close-up of copper velvet bow and plaid ribbon"></div>
+  <div>
+   <span class="label">Custom orders</span>
+   <h2>Designed around your home</h2>
+   <p class="muted" style="margin-top:14px">Tell us about your door, your colors and the season. We'll design a piece that's yours alone.</p>
+   <div class="steps">
+    <div><b>Share your vision</b><span class="muted">Upload inspiration, or choose favorites from our past work.</span></div>
+    <div><b>Approve your quote</b><span class="muted">We send a design plan and price. A deposit reserves your spot.</span></div>
+    <div><b>We create &amp; deliver</b><span class="muted">Handmade in our Potomac studio, then shipped or ready for pickup.</span></div>
+   </div>
+   <a class="btn" href="#custom">Start a custom order</a>
+  </div>
+ </div></div>
+
+ <div class="band"><div class="wrap">
+  <div class="head"><div><span class="label">Past work</span><h2>Pieces that found their home</h2></div><a class="link" href="#shop">See the full gallery</a></div>
+  <div class="gal" id="homeGal"></div>
+ </div></div>
+
+ <div class="band"><div class="wrap split">
+  <div>
+   <span class="label">Our story</span>
+   <h2>Made by hand in Potomac</h2>
+   <p class="muted" style="margin:16px 0 26px">What began as wreaths for family and neighbors became a small studio of seasonal décor. Each piece is designed, wired and finished by hand, one at a time.</p>
+   <a class="btn ghost" href="#story">Read our story</a>
+  </div>
+  <div class="frame" style="aspect-ratio:5/4"><img src="img/leaves.jpg" alt="Maple leaves, berries and burlap ribbon detail"></div>
+ </div></div>
+
+ <div class="band dark round"><div class="wrap split" style="align-items:start">
+  <div><span class="label">New pieces</span><h2>Be first to know</h2><p class="muted" style="margin-top:14px">New pieces sell quickly. Join the list and we'll tell you the moment they're available.</p></div>
+  <form class="signup" novalidate>
+   <div class="inline"><input type="email" id="hEmail" placeholder="Email address" aria-label="Email address" required><button class="btn" type="submit">Notify me</button></div>
+   <label class="check"><input type="checkbox" id="hSms"> Text me too</label>
+   <div class="ok">You're on the list. We'll let you know when new pieces are ready.</div>
+  </form>
+ </div></div>
+</section>
+
+<!-- SHOP -->
+<section data-view="shop">
+ <div class="band ivory round" style="padding-bottom:clamp(40px,5vw,72px)"><div class="wrap">
+  <span class="label">Shop</span><h2 style="font-size:clamp(44px,5.4vw,72px);margin-top:10px">Available now</h2>
+  <p class="muted" style="max-width:36em;margin-top:14px">Finished one-of-a-kind pieces, ready to ship or pick up. Each is made once.</p>
+ </div></div>
+ <div class="band" style="padding-top:clamp(36px,4vw,56px)"><div class="wrap"><div class="avail" id="shopAvail"></div></div></div>
+ <div class="band dark round"><div class="wrap">
+  <div class="head"><div><span class="label">Past work</span><h2 style="margin-top:14px">The gallery</h2><p class="muted">These pieces have sold, but we can make something like any of them for you.</p></div>
+   <div class="filters" id="filters"></div></div>
+  <div class="gal" id="shopGal"></div>
+ </div></div>
+</section>
+
+<!-- PRODUCT -->
+<section data-view="piece"><div class="band"><div class="wrap" id="pd"></div></div></section>
+
+<!-- CUSTOM -->
+<section data-view="custom">
+ <div class="hero" style="min-height:min(70svh,640px)">
+  <div class="txt">
+   <span class="label">Custom orders</span>
+   <h1 style="font-size:clamp(46px,5.4vw,78px)">Made for your door</h1>
+   <p>From a single front-door wreath to a matching mantel and table set, custom pieces are designed around your space, your colors and your season.</p>
+   <div class="ctas"><a class="btn" href="#form">Start your request</a></div>
+  </div>
+  <div class="ph"><img src="img/wreath.jpg" alt="Full autumn swag hanging on a black door"></div>
+ </div>
+ <div class="band"><div class="wrap">
+  <div class="head"><div><span class="label">How it works</span><h2>Three simple steps</h2></div></div>
+  <div class="steps" style="border-color:var(--line)">
+   <div style="border-color:var(--line)"><b>Share your vision</b><span class="muted">Fill out the request below. Upload your own inspiration photos, or pick favorites from our past work.</span></div>
+   <div style="border-color:var(--line)"><b>Approve your quote</b><span class="muted">Within two business days you'll receive a design plan and price. A 50% deposit reserves your spot in the schedule.</span></div>
+   <div style="border-color:var(--line)"><b>We create &amp; deliver</b><span class="muted">Most custom pieces take 1–2 weeks. Pay the balance when it's finished, then choose shipping, pickup or local delivery.</span></div>
+  </div>
+  <div class="choice" style="margin-top:36px">
+   <div><h3>Typical pricing</h3><p class="muted" style="margin:0">Door wreaths and swags from $125. Mantel garlands from $175. Table centerpieces from $95.</p></div>
+   <div><h3>Holiday deadlines</h3><p class="muted" style="margin:0">Custom Christmas requests close December 5. Thanksgiving requests close November 14.</p></div>
+  </div>
+ </div></div>
+ <div class="band ivory" id="form"><div class="wrap" style="max-width:860px">
+  <div style="text-align:center;margin-bottom:34px"><span class="label">Custom request</span><h2 style="margin-top:10px">Tell us about your piece</h2></div>
+  <form class="formcard" id="customForm" novalidate>
+   <div class="row2">
+    <div class="field"><label for="cName">Name</label><input id="cName" required></div>
+    <div class="field"><label for="cEmail">Email</label><input id="cEmail" type="email" required></div>
+    <div class="field"><label for="cPhone">Phone</label><input id="cPhone" type="tel"></div>
+    <div class="field"><label for="cOcc">Occasion or season</label><select id="cOcc"><option>Fall</option><option>Thanksgiving</option><option>Christmas &amp; holiday</option><option>Winter</option><option>Spring &amp; Easter</option><option>Summer</option><option>Everyday</option><option>Wedding or event</option></select></div>
+    <div class="field"><label for="cType">Piece type</label><select id="cType"><option>Door wreath</option><option>Door swag</option><option>Mantel garland</option><option>Table centerpiece</option><option>Other</option></select></div>
+    <div class="field"><label for="cSize">Size</label><select id="cSize"><option>Small (18 in)</option><option selected>Medium (22–24 in)</option><option>Large (28–32 in)</option><option>Not sure, help me decide</option></select></div>
+    <div class="field"><label for="cDoor">Door or wall color</label><input id="cDoor" placeholder="e.g. black, navy, white brick"></div>
+    <div class="field"><label for="cBudget">Budget</label><select id="cBudget"><option>$95–150</option><option selected>$150–250</option><option>$250–400</option><option>$400+</option></select></div>
+   </div>
+   <div class="field"><label for="cNotes">Colors and style</label><textarea id="cNotes" placeholder="Colors you love, materials, anything to avoid"></textarea></div>
+
+   <div class="field"><span class="lbl">Inspiration <span class="muted" style="text-transform:none;letter-spacing:0">(optional, use either or both)</span></span>
+    <div class="choice">
+     <div><h3>Upload your own</h3><p class="muted" style="font-size:15px">Photos of pieces you love, or of your door. Up to 5.</p>
+      <label class="btn ghost" for="cFiles" style="width:100%">Choose photos</label><input id="cFiles" type="file" accept="image/*" multiple hidden>
+      <div class="ups" id="ups"></div></div>
+     <div><h3>Choose from our work</h3><p class="muted" style="font-size:15px">Pick up to 5 past pieces and tell us what you like about each.</p>
+      <button type="button" class="btn ghost" id="openPick" style="width:100%">Browse past work</button></div>
+    </div>
+    <div class="chosen" id="chosen"></div>
+   </div>
+
+   <div class="row2">
+    <div class="field"><label for="cDate">Needed by</label><input id="cDate" type="date"></div>
+    <div class="field"><label for="cDel">Delivery</label><select id="cDel"><option>Ship to me</option><option>Pick up in Potomac</option><option>Local delivery</option></select></div>
+    <div class="field"><label for="cZip">ZIP code</label><input id="cZip" inputmode="numeric" maxlength="5"></div>
+   </div>
+   <button class="btn" type="submit" style="width:100%;margin-top:8px">Send my request</button>
+   <div class="ok" id="cOk"></div>
+  </form>
+ </div></div>
+</section>
+
+<!-- STORY -->
+<section data-view="story">
+ <div class="hero" style="min-height:min(70svh,640px)">
+  <div class="txt"><span class="label">Our story</span><h1 style="font-size:clamp(46px,5.4vw,78px)">A studio of seasons</h1><div class="script">Every door tells a story.</div></div>
+  <div class="ph"><img src="img/window.jpg" alt="Wreath top against a front door window"></div>
+ </div>
+ <div class="band"><div class="wrap split" style="align-items:start">
+  <p class="quote">It started with one wreath for our own front door, and a neighbor who asked where to buy one.</p>
+  <div class="muted">
+   <p>Les Belle Fleurs is a small floral décor studio in Potomac, Maryland. Every wreath, swag and garland is designed and built by hand, using velvet ribbon, layered foliage and seasonal details chosen for each piece.</p>
+   <p>We make most pieces only once. That keeps every design personal, and it means the wreath on your door won't be on anyone else's.</p>
+   <p>Today we create for homes across the country, from the first fall leaves through the holidays and into spring.</p>
+  </div>
+ </div></div>
+ <div class="band ivory"><div class="wrap">
+  <div class="head"><div><span class="label">The process</span><h2>How a piece comes together</h2></div></div>
+  <div class="avail">
+   <div><div class="frame" style="aspect-ratio:1"><img src="img/leaves-f.jpg" alt="Layered foliage"></div><h3 style="margin-top:16px">Gathering</h3><p class="muted">Foliage, ribbon and accents are chosen for the season and the door they're going to.</p></div>
+   <div><div class="frame" style="aspect-ratio:1"><img src="img/pumpkin.jpg" alt="Velvet pumpkin detail"></div><h3 style="margin-top:16px">Building</h3><p class="muted">Each layer is wired by hand so the piece holds its shape outdoors all season.</p></div>
+   <div><div class="frame" style="aspect-ratio:1"><img src="img/bow-f.jpg" alt="Hand-tied bow"></div><h3 style="margin-top:16px">Finishing</h3><p class="muted">Bows are tied last, then every piece is packed by hand for its trip to you.</p></div>
+  </div>
+ </div></div>
+</section>
+
+<!-- CONTACT -->
+<section data-view="contact">
+ <div class="band ivory" style="padding-bottom:clamp(40px,5vw,72px)"><div class="wrap"><span class="label">Contact</span><h2 style="font-size:clamp(44px,5.4vw,72px);margin-top:10px">Let's talk</h2></div></div>
+ <div class="band"><div class="wrap contact">
+  <div class="dl">
+   <div><span>Email</span>hello@lesbellefleurs.com</div>
+   <div><span>Phone</span>(301) 555-0142</div>
+   <div><span>Studio</span>Potomac, Maryland · pickup by appointment</div>
+   <div><span>Local delivery</span>Montgomery County and Washington, DC</div>
+   <div><span>Instagram</span>@lesbellefleurs</div>
+  </div>
+  <form class="formcard" id="contactForm" novalidate style="background:var(--ivory)">
+   <div class="row2"><div class="field"><label for="kName">Name</label><input id="kName"></div><div class="field"><label for="kEmail">Email</label><input id="kEmail" type="email"></div></div>
+   <div class="field"><label for="kMsg">Message</label><textarea id="kMsg"></textarea></div>
+   <button class="btn" type="submit">Send message</button>
+   <div class="ok">Thank you. We'll reply within one business day.</div>
+  </form>
+ </div></div>
+ <div class="band ivory"><div class="wrap split" style="align-items:start">
+  <div><span class="label">FAQ</span><h2>Good to know</h2></div>
+  <div>
+   <details open><summary>How are wreaths shipped?</summary><p>Each piece is packed in a custom box with its bow protected, and ships within 3 business days. Shipping is a flat rate by size: $25 small, $35 medium, $45 large.</p></details>
+   <details><summary>Can I pick up locally?</summary><p>Yes. Choose local pickup at checkout and we'll send the Potomac pickup details and a time window.</p></details>
+   <details><summary>How long do custom orders take?</summary><p>Most custom pieces take 1–2 weeks after your deposit. Holiday requests book up early, so check the deadlines on the Custom Orders page.</p></details>
+   <details><summary>What is your refund policy?</summary><p>Ready-made pieces can be returned within 7 days if they arrive damaged. Custom deposits are non-refundable once your design is approved.</p></details>
+   <details><summary>Are wreaths for indoor or outdoor use?</summary><p>Our pieces are built for covered outdoor spaces like front doors and porches. Keep them out of direct rain and harsh afternoon sun so colors last.</p></details>
+   <details><summary>How should I store my wreath?</summary><p>Store it flat or hanging in its box, somewhere cool and dry. Fluff the bow and leaves when you bring it out next season.</p></details>
+  </div>
+ </div></div>
+</section>
+</main>
+
+<footer>
+ <div class="fgrid">
+  <div><div style="font:500 32px/1 'Cormorant Garamond',serif">Les Belle Fleurs</div><p style="color:rgba(245,240,230,.72);margin-top:12px;max-width:22em">Handmade seasonal wreaths and floral décor from Potomac, Maryland. Shipped nationwide.</p></div>
+  <div><h4>Shop</h4><ul><li><a href="#shop">Available now</a></li><li><a href="#shop">Past work</a></li><li><a href="#custom">Custom orders</a></li></ul></div>
+  <div><h4>Studio</h4><ul><li><a href="#story">Our story</a></li><li><a href="#contact">Contact</a></li><li><a href="#contact">FAQ</a></li></ul></div>
+  <div><h4>Say hello</h4><ul><li>hello@lesbellefleurs.com</li><li>(301) 555-0142</li><li>@lesbellefleurs</li></ul></div>
+ </div>
+ <div class="fine"><span>© 2026 Les Belle Fleurs</span><span>Preview site: photos, prices and wording are sample placeholders.</span></div>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Cart">
+ <div class="dhead"><h3>Your cart</h3><button class="x" id="closeCart" aria-label="Close cart">×</button></div>
+ <div class="dbody" id="cartBody"></div>
+ <div class="dfoot" id="cartFoot"></div>
+</aside>
+<div class="modal" id="picker" role="dialog" aria-label="Choose from past work">
+ <div class="dhead"><div><h3>Choose from our past work</h3><span class="muted" style="font-size:14px" id="pickCount">Select up to 5</span></div><button class="x" id="closePick" aria-label="Close">×</button></div>
+ <div class="dbody"><div class="pick" id="pickGrid"></div></div>
+ <div class="dfoot" style="display:flex;justify-content:flex-end"><button class="btn" id="donePick" type="button">Add to my request</button></div>
+</div>
+
+<script>
+{
+const AVAIL=[
+ {id:'harvest-velvet',t:'Harvest Velvet Swag',p:185,size:'Large, 30 in',season:'Fall',type:'Door swag',imgs:['wreath','pumpkin','berries'],d:'A cascading door swag layered with copper velvet, autumn maple and eucalyptus, finished with a velvet pumpkin and a hand-tied plaid bow.',mat:'Velvet ribbon, faux maple, eucalyptus, berries'},
+ {id:'copper-plaid',t:'Copper Plaid Door Wreath',p:145,size:'Medium, 22 in',season:'Fall',type:'Door wreath',imgs:['bow','leaves','pumpkin'],d:'A rich, full wreath built around an oversized copper-and-plaid bow, with layered leaves and gold-edged ribbon tails.',mat:'Wired plaid ribbon, velvet, faux foliage'}
+];
+const PAST=[
+ {id:'autumn-gold',t:'Autumn Gold Cascade',season:'Fall',type:'Door swag',img:'door'},
+ {id:'maple-burlap',t:'Maple & Burlap',season:'Fall',type:'Door wreath',img:'leaves'},
+ {id:'velvet-gourd',t:'Velvet Gourd Wreath',season:'Thanksgiving',type:'Door wreath',img:'wreath-f'},
+ {id:'thankful',t:'Thankful Harvest',season:'Thanksgiving',type:'Door swag',img:'berries'},
+ {id:'ember-ribbon',t:'Ember Ribbon',season:'Fall',type:'Door wreath',img:'bow-f'},
+ {id:'porch-welcome',t:'Front Porch Welcome',season:'Everyday',type:'Door wreath',img:'window'},
+ {id:'pumpkin-patch',t:'Pumpkin Patch Swag',season:'Fall',type:'Door swag',img:'pumpkin'},
+ {id:'wheat-eucalyptus',t:'Eucalyptus & Wheat',season:'Everyday',type:'Mantel garland',img:'berries-f'}
+];
+const SEASONS=['All','Fall','Thanksgiving','Holiday','Winter','Spring','Everyday'];
+const DEL=[{k:'ship',t:'Ship to me',s:'Nationwide, ships within 3 business days',fee:{'Large':45,'Medium':35,'Small':25}},{k:'pickup',t:'Local pickup',s:'Potomac, MD, by appointment',fee:0},{k:'local',t:'Local delivery',s:'Montgomery County and DC',fee:20}];
+const $=s=>document.querySelector(s);
+const img=k=>'img/'+k+'.jpg';
+const money=n=>'$'+n.toLocaleString();
+let cart=[],filter='All',picks=[],tmpPicks=[];
+const sold=new Set();
+
+const availCard=a=>`<a class="pcard" href="#piece-${a.id}"><div class="frame"><img src="${img(a.imgs[0])}" alt="${a.t}"><span class="tag ${sold.has(a.id)?'sold':''}">${sold.has(a.id)?'In a cart':'One of a kind'}</span></div><h3>${a.t}</h3><div class="sub">${a.size} · <b>${money(a.p)}</b></div><span class="btn sm">View piece</span></a>`;
+const notify=`<div class="notify"><span class="label">Only a few at a time</span><h3>New pieces are coming</h3><p class="muted">Join the list and be first to know when the next pieces are ready.</p><form class="signup" novalidate><div class="inline"><input type="email" placeholder="Email address" aria-label="Email address"><button class="btn" type="submit">Notify me</button></div><div class="ok">You're on the list.</div></form></div>`;
+const galCard=g=>`<div class="pcard"><div class="frame"><img src="${img(g.img)}" alt="${g.t}" loading="lazy"><span class="tag">Sold · ${g.season}</span></div><h3>${g.t}</h3><div class="sub">${g.type}</div><button class="btn sm" data-like="${g.id}">Request one like this</button></div>`;
+
+function renderAvail(){$('#homeAvail').innerHTML=AVAIL.map(availCard).join('')+notify;$('#shopAvail').innerHTML=AVAIL.map(availCard).join('')+notify;}
+function renderGal(){
+ $('#homeGal').innerHTML=PAST.slice(0,4).map(galCard).join('');
+ $('#filters').innerHTML=SEASONS.map(s=>`<button class="chip ${s===filter?'on':''}" data-f="${s}">${s}</button>`).join('');
+ const list=PAST.filter(g=>filter==='All'||g.season===filter);
+ $('#shopGal').innerHTML=list.length?list.map(galCard).join(''):`<div class="empty"><h3>No ${filter.toLowerCase()} pieces in the gallery yet</h3><p class="muted" style="margin:10px 0 20px">We'd love to make the first one for you.</p><a class="btn" href="#custom">Request a ${filter.toLowerCase()} piece</a></div>`;
+}
+function renderPiece(id){
+ const a=AVAIL.find(x=>x.id===id);if(!a){location.hash='shop';return}
+ const sz=a.size.split(',')[0];
+ $('#pd').innerHTML=`<a class="link" href="#shop">Back to shop</a><div class="pd" style="margin-top:28px">
+ <div><div class="main"><img id="mainImg" src="${img(a.imgs[0])}" alt="${a.t}"></div><div class="thumbs">${a.imgs.map((k,i)=>`<button class="${i?'':'on'}" data-img="${k}" aria-label="View photo ${i+1}"><img src="${img(k)}" alt=""></button>`).join('')}</div></div>
+ <div class="info"><span class="label">One of a kind · ${a.season}</span><h1>${a.t}</h1><p class="muted">${a.d}</p><span class="tag" style="position:static;display:inline-block;margin-bottom:10px">Only 1 available</span><div class="pr">${money(a.p)}</div>
+ <span class="lbl">Delivery</span><div class="opts">${DEL.map((d,i)=>{const f=typeof d.fee==='object'?d.fee[sz]:d.fee;return `<label class="opt"><input type="radio" name="del" value="${d.k}" ${i?'':'checked'}><span><b>${d.t}</b><small>${d.s}</small></span><span class="p">${f?money(f):'Free'}</span></label>`}).join('')}</div>
+ <button class="btn" style="width:100%;min-height:54px" id="addBtn" ${cart.find(c=>c.id===a.id)?'disabled':''}>${cart.find(c=>c.id===a.id)?'In your cart':'Add to cart'}</button>
+ <div class="note">Packed by hand · Ships within 3 business days</div>
+ <div class="acc"><details open><summary>Details</summary><ul><li>Size: ${a.size}</li><li>Type: ${a.type}</li><li>Materials: ${a.mat}</li></ul></details><details><summary>Care &amp; display</summary><p>Best on covered doors and porches, out of direct rain. Store in its box between seasons and fluff the bow when you bring it out.</p></details><details><summary>Shipping &amp; pickup</summary><p>Flat-rate shipping by size, free pickup in Potomac by appointment, or local delivery in Montgomery County and DC.</p></details></div>
+ <a class="bundle" href="#custom"><img src="${img(a.imgs[1])}" alt=""><span><b style="font-weight:400">Want it in your colors?</b><br><span class="muted" style="font-size:14px">Request a custom version made for your door.</span></span></a></div></div>`;
+ $('#addBtn').onclick=()=>{const del=document.querySelector('input[name=del]:checked').value;const d=DEL.find(x=>x.k===del);cart.push({id:a.id,t:a.t,p:a.p,img:a.imgs[0],del:d.t,fee:typeof d.fee==='object'?d.fee[sz]:d.fee,until:Date.now()+30*60000});sold.add(a.id);renderAvail();renderCart();openCart();renderPiece(id)};
+ document.querySelectorAll('.thumbs button').forEach(b=>b.onclick=()=>{$('#mainImg').src=img(b.dataset.img);document.querySelectorAll('.thumbs button').forEach(x=>x.classList.toggle('on',x===b))});
+}
+function renderCart(){
+ $('#count').textContent=cart.length;
+ if(!cart.length){$('#cartBody').innerHTML=`<p class="muted">Your cart is empty.</p><a class="btn ghost" href="#shop" style="margin-top:12px">Shop available pieces</a>`;$('#cartFoot').innerHTML='';return}
+ $('#cartBody').innerHTML=cart.map((c,i)=>{const m=Math.max(0,Math.ceil((c.until-Date.now())/60000));return `<div class="line"><img src="${img(c.img)}" alt=""><div><b style="font:500 20px 'Cormorant Garamond',serif">${c.t}</b><div class="muted" style="font-size:14px">${c.del}${c.fee?' · '+money(c.fee):' · Free'}</div><div class="hold">Reserved for you for ${m} more minutes</div></div><div style="text-align:right">${money(c.p)}<br><button class="x" data-rm="${i}" aria-label="Remove" style="font-size:14px;width:auto;text-decoration:underline">Remove</button></div></div>`}).join('');
+ const sub=cart.reduce((s,c)=>s+c.p,0),fee=cart.reduce((s,c)=>s+c.fee,0);
+ $('#cartFoot').innerHTML=`<div class="tot muted" style="font-size:15px"><span>Delivery</span><span>${fee?money(fee):'Free'}</span></div><div class="tot"><span>Total</span><span>${money(sub+fee)}</span></div><button class="btn" style="width:100%" id="checkout">Checkout</button><div class="ok" id="coOk">Preview only. In the live site this opens secure Stripe checkout, and the piece is marked sold the moment payment goes through.</div>`;
+ $('#checkout').onclick=()=>$('#coOk').classList.add('show');
+}
+function openCart(){$('#drawer').classList.add('show');$('#scrim').classList.add('show')}
+function closeAll(){$('#drawer').classList.remove('show');$('#picker').classList.remove('show');$('#scrim').classList.remove('show')}
+
+function renderPick(){
+ $('#pickGrid').innerHTML=PAST.map(g=>`<label><input type="checkbox" value="${g.id}" ${tmpPicks.includes(g.id)?'checked':''}><div class="frame"><img src="${img(g.img)}" alt="${g.t}" loading="lazy"><span class="tick">✓</span></div><span class="t">${g.t}</span><span class="muted" style="font-size:13px">${g.season} · ${g.type}</span></label>`).join('');
+ $('#pickCount').textContent=tmpPicks.length?`${tmpPicks.length} of 5 selected`:'Select up to 5';
+}
+function renderChosen(){
+ const notes={};document.querySelectorAll('#chosen input').forEach(i=>notes[i.dataset.id]=i.value);
+ $('#chosen').innerHTML=picks.map(id=>{const g=PAST.find(x=>x.id===id);return `<div class="c"><img src="${img(g.img)}" alt=""><div><div style="font-size:15px">${g.t}</div><input data-id="${id}" placeholder="What do you like about it? (colors, bow, size)" value="${(notes[id]||'').replace(/"/g,'&quot;')}" aria-label="Note for ${g.t}"></div><button type="button" class="x" data-unpick="${id}" aria-label="Remove ${g.t}">×</button></div>`}).join('');
+}
+function openPicker(){tmpPicks=[...picks];renderPick();$('#picker').classList.add('show');$('#scrim').classList.add('show')}
+
+function route(){
+ const h=(location.hash||'#home').slice(1);
+ let v=h.startsWith('piece-')?'piece':h;
+ if(h==='form'){v='custom'}
+ if(!document.querySelector(`[data-view="${v}"]`))v='home';
+ document.querySelectorAll('[data-view]').forEach(s=>s.classList.toggle('on',s.dataset.view===v));
+ document.querySelectorAll('.nav nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+v||(v==='piece'&&a.getAttribute('href')==='#shop')));
+ if(v==='piece')renderPiece(h.slice(6));
+ $('#mnav').classList.remove('show');
+ if(h==='form'){setTimeout(()=>$('#form').scrollIntoView(),0)}else window.scrollTo(0,0);
+}
+
+document.addEventListener('click',e=>{
+ const f=e.target.closest('[data-f]');if(f){filter=f.dataset.f;renderGal()}
+ const like=e.target.closest('[data-like]');if(like){e.preventDefault();const id=like.dataset.like;if(PAST.find(g=>g.id===id)&&!picks.includes(id)&&picks.length<5)picks.push(id);renderChosen();location.hash='form'}
+ const rm=e.target.closest('[data-rm]');if(rm){const c=cart.splice(+rm.dataset.rm,1)[0];sold.delete(c.id);renderCart();renderAvail();if(location.hash==='#piece-'+c.id)renderPiece(c.id)}
+ const up=e.target.closest('[data-unpick]');if(up){picks=picks.filter(x=>x!==up.dataset.unpick);renderChosen()}
+});
+document.addEventListener('submit',e=>{
+ const f=e.target;e.preventDefault();
+ if(f.id==='customForm'){
+  const n=$('#cName').value.trim(),em=$('#cEmail').value.trim();const ok=$('#cOk');
+  if(!n||!em.includes('@')){ok.textContent='Please add your name and a valid email so we can send your quote.';ok.classList.add('show');return}
+  ok.innerHTML=`Thank you, ${n.replace(/</g,'&lt;')}. Your request for a ${$('#cType').value.toLowerCase()} is in, with ${picks.length} gallery pick${picks.length===1?'':'s'} and ${$('#cFiles').files.length} uploaded photo${$('#cFiles').files.length===1?'':'s'}. You'll hear back within two business days.`;ok.classList.add('show');return}
+ const okEl=f.querySelector('.ok');if(okEl)okEl.classList.add('show');
+});
+$('#pickGrid').addEventListener('change',e=>{const id=e.target.value;if(e.target.checked){if(tmpPicks.length>=5){e.target.checked=false;$('#pickCount').textContent='You can choose up to 5';return}tmpPicks.push(id)}else tmpPicks=tmpPicks.filter(x=>x!==id);$('#pickCount').textContent=tmpPicks.length?`${tmpPicks.length} of 5 selected`:'Select up to 5'});
+$('#donePick').onclick=()=>{picks=[...tmpPicks];renderChosen();closeAll()};
+$('#openPick').onclick=openPicker;
+$('#closePick').onclick=closeAll;
+$('#cFiles').onchange=e=>{const fs=[...e.target.files].slice(0,5);$('#ups').innerHTML=fs.map(f=>`<img src="${URL.createObjectURL(f)}" alt="">`).join('')};
+$('#cartBtn').onclick=()=>{renderCart();openCart()};
+$('#closeCart').onclick=closeAll;
+$('#scrim').onclick=closeAll;
+$('#menuBtn').onclick=()=>$('#mnav').classList.toggle('show');
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
+setInterval(()=>{if($('#drawer').classList.contains('show'))renderCart()},30000);
+
+renderAvail();renderGal();renderCart();route();
+window.addEventListener('hashchange',route);
+}
+</script>
+</body>
+</html>
