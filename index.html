@@ -256,6 +256,16 @@ footer{margin:14px max(1.4vw,10px);border-radius:28px}
 .dark .chip{color:var(--ivory);border-color:var(--lineL)}
 .dark .chip.on{background:var(--ivory);color:var(--green);border-color:var(--ivory)}
 .dark .empty{border-color:var(--lineL)}
+.est{background:var(--sage);color:var(--green);border-radius:28px;padding:clamp(24px,3.4vw,44px)}
+.estH{font:300 clamp(34px,4vw,48px)/1.1 Jost,sans-serif;margin:10px 0 22px}
+.estH output{font-weight:400}
+.estR{width:100%;padding:0;border:0;background:transparent;accent-color:var(--green);height:44px;cursor:pointer}
+.estScale{display:flex;justify-content:space-between;font-size:13.5px;color:#4b5a4c}
+.estP{margin-top:26px;padding-top:20px;border-top:1px solid rgba(29,40,32,.2);display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.estP output{font:400 clamp(40px,5vw,60px)/1 Jost,sans-serif;letter-spacing:-.02em;white-space:nowrap}
+.estP span{font-size:14.5px;color:#4b5a4c}
+.treeOnly{display:none}
+.treeOnly.show{display:grid}
 [data-view]{display:none}
 [data-view].on{display:block}
 @media (max-width:900px){
@@ -291,7 +301,7 @@ footer{margin:14px max(1.4vw,10px);border-radius:28px}
 </style>
 </head>
 <body>
-<div class="announce">Handcrafted in Potomac, Maryland · Now booking custom holiday pieces through December 5</div>
+<div class="announce">Handcrafted in Potomac, Maryland · Now booking holiday pieces and Christmas tree decorating</div>
 <header>
  <div class="nav">
   <nav aria-label="Primary"><a href="#home">Home</a><a href="#shop">Shop</a><a href="#custom">Custom Orders</a></nav>
@@ -344,6 +354,26 @@ footer{margin:14px max(1.4vw,10px);border-radius:28px}
     <div><b>We create &amp; deliver</b><span class="muted">Handmade in our Potomac studio, then shipped or ready for pickup.</span></div>
    </div>
    <a class="btn" href="#custom">Start a custom order</a>
+  </div>
+ </div></div>
+
+ <div class="band dark round" id="tree-home"><div class="wrap split" style="align-items:center">
+  <div>
+   <span class="label">Holiday service</span>
+   <h2 style="margin-top:14px">Christmas tree decorating</h2>
+   <p class="muted" style="margin:16px 0 22px">We come to your home and decorate your tree from top to bottom: ribbon, picks, florals and ornaments styled to match your space. Available in Potomac, Montgomery County and the DC area.</p>
+   <div class="steps" style="margin:0 0 28px">
+    <div><b>Book a date</b><span class="muted">Tell us your tree height, colors and the date you'd like it done.</span></div>
+    <div><b>We design &amp; decorate</b><span class="muted">We arrive with everything we need and finish your tree in one visit.</span></div>
+   </div>
+   <a class="btn" href="#form" data-tree="1">Book tree decorating</a>
+  </div>
+  <div class="est">
+   <span class="lbl">Price estimate</span>
+   <div class="estH"><output class="estFt">7 ft</output> tree</div>
+   <input type="range" min="4" max="12" step="0.5" value="7" class="estR" aria-label="Tree height in feet">
+   <div class="estScale"><span>4 ft</span><span>8 ft</span><span>12 ft</span></div>
+   <div class="estP"><output class="estAmt">$280</output><span>$40 per foot of tree height</span></div>
   </div>
  </div></div>
 
@@ -412,6 +442,25 @@ footer{margin:14px max(1.4vw,10px);border-radius:28px}
    <div><h3>Holiday deadlines</h3><p class="muted" style="margin:0">Custom Christmas requests close December 5. Thanksgiving requests close November 14.</p></div>
   </div>
  </div></div>
+ <div class="band dark round" id="tree"><div class="wrap split" style="align-items:center">
+  <div>
+   <span class="label">Holiday service</span>
+   <h2 style="margin-top:14px">Christmas tree decorating</h2>
+   <p class="muted" style="margin:16px 0 22px">We come to your home and decorate your tree from top to bottom: ribbon, picks, florals and ornaments styled to match your space. Available in Potomac, Montgomery County and the DC area.</p>
+   <div class="steps" style="margin:0 0 28px">
+    <div><b>Book a date</b><span class="muted">Tell us your tree height, colors and the date you'd like it done.</span></div>
+    <div><b>We design &amp; decorate</b><span class="muted">We arrive with everything we need and finish your tree in one visit.</span></div>
+   </div>
+   <a class="btn" href="#form" data-tree="1">Book tree decorating</a>
+  </div>
+  <div class="est">
+   <span class="lbl">Price estimate</span>
+   <div class="estH"><output class="estFt">7 ft</output> tree</div>
+   <input type="range" min="4" max="12" step="0.5" value="7" class="estR" aria-label="Tree height in feet">
+   <div class="estScale"><span>4 ft</span><span>8 ft</span><span>12 ft</span></div>
+   <div class="estP"><output class="estAmt">$280</output><span>$40 per foot of tree height</span></div>
+  </div>
+ </div></div>
  <div class="band ivory" id="form"><div class="wrap" style="max-width:860px">
   <div style="text-align:center;margin-bottom:34px"><span class="label">Custom request</span><h2 style="margin-top:10px">Tell us about your piece</h2></div>
   <form class="formcard" id="customForm" novalidate>
@@ -420,7 +469,8 @@ footer{margin:14px max(1.4vw,10px);border-radius:28px}
     <div class="field"><label for="cEmail">Email</label><input id="cEmail" type="email" required></div>
     <div class="field"><label for="cPhone">Phone</label><input id="cPhone" type="tel"></div>
     <div class="field"><label for="cOcc">Occasion or season</label><select id="cOcc"><option>Fall</option><option>Thanksgiving</option><option>Christmas &amp; holiday</option><option>Winter</option><option>Spring &amp; Easter</option><option>Summer</option><option>Everyday</option><option>Wedding or event</option></select></div>
-    <div class="field"><label for="cType">Piece type</label><select id="cType"><option>Door wreath</option><option>Door swag</option><option>Mantel garland</option><option>Table centerpiece</option><option>Other</option></select></div>
+    <div class="field"><label for="cType">Piece type</label><select id="cType"><option>Door wreath</option><option>Door swag</option><option>Mantel garland</option><option>Table centerpiece</option><option>Christmas tree decorating</option><option>Other</option></select></div>
+    <div class="field treeOnly" id="treeField"><label for="cTree">Tree height (feet)</label><input id="cTree" type="number" min="3" max="20" step="0.5" value="7" inputmode="decimal"><span class="muted" style="font-size:14px" id="treeEst">Estimate: $280</span></div>
     <div class="field"><label for="cSize">Size</label><select id="cSize"><option>Small (18 in)</option><option selected>Medium (22–24 in)</option><option>Large (28–32 in)</option><option>Not sure, help me decide</option></select></div>
     <div class="field"><label for="cDoor">Door or wall color</label><input id="cDoor" placeholder="e.g. black, navy, white brick"></div>
     <div class="field"><label for="cBudget">Budget</label><select id="cBudget"><option>$95–150</option><option selected>$150–250</option><option>$250–400</option><option>$400+</option></select></div>
@@ -495,6 +545,7 @@ footer{margin:14px max(1.4vw,10px);border-radius:28px}
   <div><span class="label">FAQ</span><h2>Good to know</h2></div>
   <div>
    <details open><summary>How are wreaths shipped?</summary><p>Each piece is packed in a custom box with its bow protected, and ships within 3 business days. Shipping is a flat rate by size: $25 small, $35 medium, $45 large.</p></details>
+   <details><summary>How does Christmas tree decorating work?</summary><p>Book through the custom request form with your tree height, colors and preferred date. Pricing is $40 per foot of tree height, so a 7 ft tree is $280. Decorating is done in your home in Potomac, Montgomery County and the DC area.</p></details>
    <details><summary>Can I pick up locally?</summary><p>Yes. Choose local pickup at checkout and we'll send the Potomac pickup details and a time window.</p></details>
    <details><summary>How long do custom orders take?</summary><p>Most custom pieces take 1–2 weeks after your deposit. Holiday requests book up early, so check the deadlines on the Custom Orders page.</p></details>
    <details><summary>What is your refund policy?</summary><p>Ready-made pieces can be returned within 7 days if they arrive damaged. Custom deposits are non-refundable once your design is approved.</p></details>
@@ -508,7 +559,7 @@ footer{margin:14px max(1.4vw,10px);border-radius:28px}
 <footer>
  <div class="fgrid">
   <div><div style="font:500 32px/1 'Cormorant Garamond',serif">Les Belle Fleurs</div><p style="color:rgba(245,240,230,.72);margin-top:12px;max-width:22em">Handmade seasonal wreaths and floral décor from Potomac, Maryland. Shipped nationwide.</p></div>
-  <div><h4>Shop</h4><ul><li><a href="#shop">Available now</a></li><li><a href="#shop">Past work</a></li><li><a href="#custom">Custom orders</a></li></ul></div>
+  <div><h4>Shop</h4><ul><li><a href="#shop">Available now</a></li><li><a href="#shop">Past work</a></li><li><a href="#custom">Custom orders</a></li><li><a href="#tree">Tree decorating</a></li></ul></div>
   <div><h4>Studio</h4><ul><li><a href="#story">Our story</a></li><li><a href="#contact">Contact</a></li><li><a href="#contact">FAQ</a></li></ul></div>
   <div><h4>Say hello</h4><ul><li>hello@lesbellefleurs.com</li><li>(301) 555-0142</li><li>@lesbellefleurs</li></ul></div>
  </div>
@@ -600,13 +651,13 @@ function openPicker(){tmpPicks=[...picks];renderPick();$('#picker').classList.ad
 function route(){
  const h=(location.hash||'#home').slice(1);
  let v=h.startsWith('piece-')?'piece':h;
- if(h==='form'){v='custom'}
+ if(h==='form'||h==='tree'){v='custom'}
  if(!document.querySelector(`[data-view="${v}"]`))v='home';
  document.querySelectorAll('[data-view]').forEach(s=>s.classList.toggle('on',s.dataset.view===v));
  document.querySelectorAll('.nav nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+v||(v==='piece'&&a.getAttribute('href')==='#shop')));
  if(v==='piece')renderPiece(h.slice(6));
  $('#mnav').classList.remove('show');
- if(h==='form'){setTimeout(()=>$('#form').scrollIntoView(),0)}else window.scrollTo(0,0);
+ if(h==='form'||h==='tree'){setTimeout(()=>document.getElementById(h).scrollIntoView(),0)}else window.scrollTo(0,0);
 }
 
 document.addEventListener('click',e=>{
@@ -635,6 +686,11 @@ $('#menuBtn').onclick=()=>$('#mnav').classList.toggle('show');
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
 setInterval(()=>{if($('#drawer').classList.contains('show'))renderCart()},30000);
 
+const RATE=40;const fmtFt=v=>(v%1?v.toFixed(1):v)+' ft';
+document.querySelectorAll('.est').forEach(e=>{const r=e.querySelector('.estR');const u=()=>{const v=+r.value;e.querySelector('.estFt').textContent=fmtFt(v);e.querySelector('.estAmt').textContent=money(Math.round(v*RATE))};r.addEventListener('input',u);u()});
+const treeSync=()=>{const on=$('#cType').value==='Christmas tree decorating';$('#treeField').classList.toggle('show',on);const v=parseFloat($('#cTree').value)||0;$('#treeEst').textContent=v?'Estimate: '+money(Math.round(v*RATE)):''};
+$('#cType').addEventListener('change',treeSync);$('#cTree').addEventListener('input',treeSync);
+document.addEventListener('click',e=>{const t=e.target.closest('[data-tree]');if(!t)return;const est=t.closest('.band').querySelector('.estR');$('#cType').value='Christmas tree decorating';if(est)$('#cTree').value=est.value;$('#cOcc').value='Christmas & holiday';treeSync()});
 renderAvail();renderGal();renderCart();route();
 window.addEventListener('hashchange',route);
 }
